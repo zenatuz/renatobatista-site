@@ -1,0 +1,27 @@
+---
+import { education } from '../data/resume';
+import { t, type Locale } from '../data/i18n';
+const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const strings = t(locale);
+---
+
+<section class="section" id="education">
+  <div class="container">
+    <p class="eyebrow">{strings.educationEyebrow}</p>
+    <h2 class="section-heading">{strings.educationHeading}</h2>
+    <div class="edu-grid">
+      {
+        education.map((e) => (
+          <div class="card">
+            <p class="muted" style="font-family: var(--font-mono); font-size: 0.8rem; margin: 0 0 0.4rem;">
+              {e.start} – {e.end}
+            </p>
+            <h3>{e.degree}</h3>
+            <p style="margin: 0 0 0.2rem; font-weight: 600; color: var(--text-strong);">{e.field}</p>
+            <p class="muted" style="margin: 0;">{e.school}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

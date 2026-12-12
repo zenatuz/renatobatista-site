@@ -1,0 +1,21 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../data/site';
+import { t, type Locale } from '../data/i18n';
+const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const strings = t(locale);
+---
+
+<Layout title={strings.notFoundTitle} description={strings.notFoundDescription} noindex>
+  <section class="section center">
+    <div class="container">
+      <p class="eyebrow" style="margin-top: 2rem;">404</p>
+      <h1 style="font-size: clamp(4rem, 12vw, 7rem); margin: 0;">404</h1>
+      <p class="muted" style="max-width: 45ch; margin: 0 auto 1.5rem;">
+        {strings.notFoundText}
+      </p>
+      <a class="btn btn-primary" href={withBase(locale === 'pt' ? '/' : '/en/')}>{strings.notFoundBack} <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+</Layout>

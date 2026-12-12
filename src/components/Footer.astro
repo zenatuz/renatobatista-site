@@ -1,0 +1,26 @@
+---
+import { site, withBase } from '../data/site';
+import { t, localizedPath, type Locale } from '../data/i18n';
+
+interface Props { locale?: Locale }
+const { locale = 'pt' } = Astro.props;
+const strings = t(locale);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <ul class="footer-links">
+      <li><a href={withBase(localizedPath(locale, '/'))}>{strings.navHome}</a></li>
+      <li><a href={withBase(localizedPath(locale, '/work'))}>{strings.navWork}</a></li>
+      <li><a href={withBase(localizedPath(locale, '/blog'))}>{strings.navBlog}</a></li>
+    </ul>
+    <ul class="footer-links">
+      {Object.values(site.socials).map((s) => (
+        <li>
+          <a href={withBase(s.url)} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{s.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p>© {new Date().getFullYear()} {site.author.name} · {site.author.location}</p>
+  </div>
+</footer>

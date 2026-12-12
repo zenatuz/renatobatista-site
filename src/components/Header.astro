@@ -1,0 +1,45 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site, withBase } from '../data/site';
+import { t, localizedPath, type Locale } from '../data/i18n';
+
+interface Props { locale?: Locale }
+const { locale = 'pt' } = Astro.props;
+const strings = t(locale);
+
+const navLinks = [
+  { href: '/', label: strings.navHome },
+  { href: '/work', label: strings.navWork },
+  { href: '/blog', label: strings.navBlog },
+].map((l) => ({ ...l, href: withBase(localizedPath(locale, l.href)) }));
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={withBase(localizedPath(locale, '/'))}>
+      <span aria-hidden="true">&gt;</span> {site.shortTitle}
+      <span>_</span>
+    </a>
+    <nav aria-label={strings.navHome}>
+      <ul class="nav-links">
+        {
+          navLinks.map((l) => (
+            <li>
+              <a href={l.href} aria-current={Astro.url.pathname.replace(/\/$/, '') === l.href.replace(/\/$/, '') ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="lang-link" href={locale === 'pt' ? '/en/' : '/'} data-lang={locale === 'pt' ? 'en' : 'pt'}>
+            {locale === 'pt' ? strings.switchEn : strings.switchPt}
+          </a>
+        </li>
+        <li>
+          <ThemeToggle />
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

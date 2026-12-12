@@ -1,7 +1,8 @@
 ---
+import { isEnglishPath } from '../data/i18n';
 import { skillGroups } from '../data/resume';
 import { t, type Locale } from '../data/i18n';
-const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const locale: Locale = isEnglishPath(Astro.url.pathname) ? 'en' : 'pt';
 const strings = t(locale);
 ---
 

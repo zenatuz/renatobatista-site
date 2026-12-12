@@ -100,6 +100,14 @@ const strings = {
 export type Strings = (typeof strings)['pt'];
 export const t = (locale: Locale): Strings => strings[locale];
 
+/** True when the current URL is under the English locale, with or without a
+ *  base path (GitHub Pages project sites serve the site under /<repo>). */
+export const isEnglishPath = (pathname: string): boolean => {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const path = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return path.startsWith('/en/') || path === '/en';
+};
+
 /** Prefix a path with the locale. Default locale lives at the root. */
 export const localizedPath = (locale: Locale, path: string): string => {
   const clean = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
@@ -109,14 +117,15 @@ export const localizedPath = (locale: Locale, path: string): string => {
 /** Seed script for the home page: PT default, EN when the browser prefers it. */
 export const localeRedirectScript = `
 (function () {
+  var base = ${JSON.stringify(import.meta.env.BASE_URL)}.replace(/\\/$/, '');
   var KEY = 'site-lang';
   var saved = localStorage.getItem(KEY);
   if (saved === 'pt' || saved === 'en') {
-    if (saved === 'en' && location.pathname === '/') location.replace('/en/');
+    if (saved === 'en' && location.pathname === base + '/') location.replace(base + '/en/');
     return;
   }
   var langs = navigator.languages || [navigator.language || ''];
   var first = String(langs[0] || navigator.language || '').toLowerCase();
-  if (first.indexOf('pt') !== 0) location.replace('/en/');
+  if (first.indexOf('pt') !== 0) location.replace(base + '/en/');
 })();
 `;

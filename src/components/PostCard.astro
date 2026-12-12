@@ -1,8 +1,9 @@
 ---
+import { isEnglishPath } from '../data/i18n';
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../data/site';
 import { t, localizedPath, type Locale } from '../data/i18n';
-const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const locale: Locale = isEnglishPath(Astro.url.pathname) ? 'en' : 'pt';
 const strings = t(locale);
 
 type Post = CollectionEntry<'blog'> | CollectionEntry<'blogEn'>;

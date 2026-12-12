@@ -23,6 +23,10 @@ export interface SocialLink {
  *  social links) reads from here.
  * ─────────────────────────────────────────────────────────────
  */
+/** Production URL, derived from the `site` config (which reads the GitHub
+ *  environment; `SITE` overrides it for a custom domain). */
+export const siteUrl = (import.meta.env.SITE || '').replace(/\/+$/, '') || 'http://localhost:4321';
+
 export const site = {
   /** Your full name — used for <title> and meta tags */
   title: 'Renato Batista',
@@ -31,8 +35,8 @@ export const site = {
   /** Default meta description for pages that don't set their own */
   description:
     'Senior Cloud & DevOps Engineer working with Azure, AWS, Kubernetes and Terraform. Notes on infrastructure, security and life along the way.',
-  /** Your production URL — no trailing slash. Used for canonical URLs, OG tags, RSS and sitemap */
-  url: 'https://renatobatista.com.br',
+  /** Derived from astro.config.mjs `site`; set SITE for a custom domain. */
+  url: siteUrl,
   author: {
     name: 'Renato Batista',
     email: 'zenatuz@gmail.com',

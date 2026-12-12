@@ -1,11 +1,12 @@
 ---
+import { isEnglishPath } from '../data/i18n';
 import Layout from '../components/Layout.astro';
 import Experience from '../components/Experience.astro';
 import Education from '../components/Education.astro';
 import Skills from '../components/Skills.astro';
 import { site, withBase } from '../data/site';
 import { t, localizedPath, type Locale } from '../data/i18n';
-const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const locale: Locale = isEnglishPath(Astro.url.pathname) ? 'en' : 'pt';
 const strings = t(locale);
 import { experience } from '../data/resume';
 

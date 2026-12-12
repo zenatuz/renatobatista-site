@@ -1,4 +1,5 @@
 ---
+import { isEnglishPath } from '../data/i18n';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
@@ -17,7 +18,7 @@ interface Props {
   jsonLd?: object;
 }
 
-const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const locale: Locale = isEnglishPath(Astro.url.pathname) ? 'en' : 'pt';
 const strings = t(locale);
 
 const {
@@ -25,7 +26,7 @@ const {
   description = strings.description,
   image = '/img/og.jpg',
   type = 'website',
-  canonical = site.url + Astro.url.pathname,
+  canonical = Astro.url.href,
   noindex = false,
   jsonLd,
 } = Astro.props;

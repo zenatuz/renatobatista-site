@@ -1,8 +1,9 @@
 ---
+import { isEnglishPath } from '../data/i18n';
 import { typingRoles } from '../data/resume';
 import { site, withBase } from '../data/site';
 import { t, type Locale } from '../data/i18n';
-const locale: Locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'pt';
+const locale: Locale = isEnglishPath(Astro.url.pathname) ? 'en' : 'pt';
 const strings = t(locale);
 import Icon from './Icon.astro';
 
